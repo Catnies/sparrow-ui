@@ -3,6 +3,7 @@ package net.momirealms.sparrow.ui.state;
 import net.momirealms.sparrow.ui.Subscription;
 import net.momirealms.sparrow.ui.state.internal.AbstractSignal;
 import net.momirealms.sparrow.ui.state.internal.AsyncSignalImpl;
+import net.momirealms.sparrow.ui.state.internal.ExternalSignal;
 import net.momirealms.sparrow.ui.state.internal.MutableSignalImpl;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -48,6 +49,20 @@ public interface Signal<T> {
      */
     @NotNull
     Subscription onDirty(@NotNull Runnable listener);
+
+    /**
+     * 把外部可读取的值接入 Signal. 第一个订阅者到来时先监听变化, 再读取当前值; 最后一个订阅者离开时解除监听.
+     * <p>再次订阅时重新读取当前值. 无人订阅时主动读取本 Signal 或其派生值, 仍可调用 getter, 不会因此建立外部监听.
+     *
+     * @param <T> 外部值的类型, 允许为 {@code null}
+     * @param getter 读取当前值的函数, <strong>必须线程安全, 且不能阻塞等待 I/O</strong>
+     * @param source 提供变更通知的外部数据源
+     * @return 可用于 {@code dependsOn} 或继续派生的只读 Signal
+     */
+    @NotNull
+    static <T> Signal<T> external(@NotNull Supplier<? extends T> getter, @NotNull ExternalSource source) {
+        return new ExternalSignal<>(getter, source);
+    }
 
     /**
      * 创建一个可写数据源.

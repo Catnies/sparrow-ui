@@ -15,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
+import java.util.Iterator;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -152,14 +153,25 @@ public abstract class AbstractSignal<T> implements Signal<T> {
      * @throws IllegalStateException 本线程正在派发本节点时再次调用, 也就是回调里又让这个 signal 失效了
      */
     protected final void notifyDirty() {
-        if (this.retired || this.entries.isEmpty()) return;
+        if (this.entries.isEmpty()) return;
+        this.dispatchDirty(this.snapshotListeners());
+    }
+
+    @NotNull
+    final Iterator<Entry> snapshotListeners() {
+        return this.entries.iterator();
+    }
+
+    final void dispatchDirty(@NotNull Iterator<Entry> listeners) {
+        if (this.retired || !listeners.hasNext()) return;
         if (this.dispatchingThread == Thread.currentThread()) {
             throw new IllegalStateException("Reentrant invalidation: a listener invalidated this signal while it was still dispatching");
         }
         this.dispatchingThread = Thread.currentThread();
         try {
             boolean reap = false;
-            for (Entry entry : this.entries) {
+            while (listeners.hasNext()) {
+                Entry entry = listeners.next();
                 if (entry.isClosed()) {
                     continue;
                 }
@@ -294,7 +306,7 @@ public abstract class AbstractSignal<T> implements Signal<T> {
     }
 
     // 来源只经弱引用持有绑定节点, 凭证消亡后条目等待下一次清扫
-    private final class Entry implements Subscription {
+    final class Entry implements Subscription {
         private final AtomicBoolean closed = new AtomicBoolean();
         private final NodeReference node;
 
