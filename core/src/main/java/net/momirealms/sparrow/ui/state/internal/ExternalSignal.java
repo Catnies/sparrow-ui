@@ -24,22 +24,31 @@ public final class ExternalSignal<T> extends AbstractSignal<T> {
         this.source = source;
     }
 
+    // getter 在锁外调用, 锁里只比较基线和推进版本. 外部通知也要拿这把锁, 不能被一次慢的读取挡住
     @Override
-    public synchronized T get() {
+    public T get() {
         T value = this.getter.get();
-        if (this.unsubscribe == null) {
-            this.align(value);
+        synchronized (this) {
+            if (this.unsubscribe == null) {
+                this.align(value);
+            }
         }
         return value;
     }
 
     @Override
-    public synchronized long version() {
-        if (this.unsubscribe == null) {
-            // map 等派生节点先查版本再决定是否读取值, 空闲期间的变化也要在这里可见
-            this.align(this.getter.get());
+    public long version() {
+        synchronized (this) {
+            if (this.unsubscribe != null) return this.revision;
         }
-        return this.revision;
+        // map 等派生节点先查版本再决定是否读取值, 空闲期间的变化也要在这里可见
+        T value = this.getter.get();
+        synchronized (this) {
+            if (this.unsubscribe == null) {
+                this.align(value);
+            }
+            return this.revision;
+        }
     }
 
     private void align(T value) {
@@ -57,9 +66,10 @@ public final class ExternalSignal<T> extends AbstractSignal<T> {
         }
         Runnable cancel = this.source.subscribe(() -> this.changed(cycle));
         try {
+            // 注册期间可能同步收到通知, 先把这段时间的变化读进基线, 再开始转发后续通知
+            T value = this.getter.get();
             synchronized (this) {
-                // 注册期间可能同步收到通知, 先把这段时间的变化读进基线, 再开始转发后续通知
-                this.baseline = this.getter.get();
+                this.baseline = value;
                 this.revision++;
                 this.unsubscribe = cancel;
             }
