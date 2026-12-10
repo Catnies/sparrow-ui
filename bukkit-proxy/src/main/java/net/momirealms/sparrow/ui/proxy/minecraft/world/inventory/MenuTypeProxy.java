@@ -29,66 +29,66 @@ public interface MenuTypeProxy {
     Object STONECUTTER = INSTANCE.STONECUTTER();
     Object MERCHANT = INSTANCE.MERCHANT();
 
-    @FieldGetter(name = "GENERIC_9x1", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_9x1", isStatic = true)
     Object GENERIC_9x1();
 
-    @FieldGetter(name = "GENERIC_9x2", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_9x2", isStatic = true)
     Object GENERIC_9x2();
 
-    @FieldGetter(name = "GENERIC_9x3", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_9x3", isStatic = true)
     Object GENERIC_9x3();
 
-    @FieldGetter(name = "GENERIC_9x4", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_9x4", isStatic = true)
     Object GENERIC_9x4();
 
-    @FieldGetter(name = "GENERIC_9x5", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_9x5", isStatic = true)
     Object GENERIC_9x5();
 
-    @FieldGetter(name = "GENERIC_9x6", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_9x6", isStatic = true)
     Object GENERIC_9x6();
 
-    @FieldGetter(name = "HOPPER", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "HOPPER", isStatic = true)
     Object HOPPER();
 
-    @FieldGetter(name = "ANVIL", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "ANVIL", isStatic = true)
     Object ANVIL();
 
-    @FieldGetter(name = "GENERIC_3x3", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GENERIC_3x3", isStatic = true)
     Object GENERIC_3x3();
 
-    @FieldGetter(name = "GRINDSTONE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GRINDSTONE", isStatic = true)
     Object GRINDSTONE();
 
-    @FieldGetter(name = "SMITHING", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "SMITHING", isStatic = true)
     Object SMITHING();
 
-    @FieldGetter(name = "BREWING_STAND", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "BREWING_STAND", isStatic = true)
     Object BREWING_STAND();
 
-    @FieldGetter(name = "CARTOGRAPHY_TABLE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "CARTOGRAPHY_TABLE", isStatic = true)
     Object CARTOGRAPHY_TABLE();
 
-    @FieldGetter(name = "CRAFTER_3x3", isStatic = true, activeIf = "min_version=1.20.3")
+    @FieldGetter(name = "CRAFTER_3x3", isStatic = true)
     Object CRAFTER_3x3();
 
-    @FieldGetter(name = "CRAFTING", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "CRAFTING", isStatic = true)
     Object CRAFTING();
 
-    @FieldGetter(name = "FURNACE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "FURNACE", isStatic = true)
     Object FURNACE();
 
-    @FieldGetter(name = "SMOKER", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "SMOKER", isStatic = true)
     Object SMOKER();
 
-    @FieldGetter(name = "BLAST_FURNACE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "BLAST_FURNACE", isStatic = true)
     Object BLAST_FURNACE();
 
-    @FieldGetter(name = "ENCHANTMENT", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "ENCHANTMENT", isStatic = true)
     Object ENCHANTMENT();
 
-    @FieldGetter(name = "STONECUTTER", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "STONECUTTER", isStatic = true)
     Object STONECUTTER();
 
-    @FieldGetter(name = "MERCHANT", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "MERCHANT", isStatic = true)
     Object MERCHANT();
 }

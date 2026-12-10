@@ -6,11 +6,11 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ConstructorInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 
-@ReflectionProxy(name = "net.minecraft.world.item.trading.ItemCost", activeIf = "min_version=1.20.5")
+@ReflectionProxy(name = "net.minecraft.world.item.trading.ItemCost")
 public interface ItemCostProxy {
     ItemCostProxy INSTANCE = ASMProxyFactory.create(ItemCostProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.5")
+    @ConstructorInvoker
     Object newInstance(
             @Type(name = "net.minecraft.core.Holder") Object item,
             int count,

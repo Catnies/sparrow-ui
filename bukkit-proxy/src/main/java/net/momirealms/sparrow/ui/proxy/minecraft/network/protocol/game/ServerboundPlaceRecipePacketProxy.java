@@ -11,12 +11,12 @@ public interface ServerboundPlaceRecipePacketProxy extends PacketProxy {
     ServerboundPlaceRecipePacketProxy INSTANCE = ASMProxyFactory.create(ServerboundPlaceRecipePacketProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.network.protocol.game.ServerboundPlaceRecipePacket");
 
-    @MethodInvoker(name = "containerId", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "containerId")
     int containerId(Object target);
 
-    @MethodInvoker(name = "recipe", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "recipe")
     Object recipe(Object target);
 
-    @MethodInvoker(name = "useMaxItems", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "useMaxItems")
     boolean useMaxItems(Object target);
 }

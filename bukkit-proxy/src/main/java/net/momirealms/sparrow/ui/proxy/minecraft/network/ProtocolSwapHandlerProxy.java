@@ -7,7 +7,7 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.PacketProxy;
 
-@ReflectionProxy(name = "net.minecraft.network.ProtocolSwapHandler", activeIf = "min_version=1.20.5")
+@ReflectionProxy(name = "net.minecraft.network.ProtocolSwapHandler")
 public interface ProtocolSwapHandlerProxy {
     ProtocolSwapHandlerProxy INSTANCE = ASMProxyFactory.create(ProtocolSwapHandlerProxy.class);
 

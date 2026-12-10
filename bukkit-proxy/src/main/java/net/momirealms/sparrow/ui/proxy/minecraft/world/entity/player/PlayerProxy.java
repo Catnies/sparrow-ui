@@ -11,18 +11,18 @@ public interface PlayerProxy {
     PlayerProxy INSTANCE = ASMProxyFactory.create(PlayerProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.world.entity.player.Player");
 
-    @FieldGetter(name = "containerMenu", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "containerMenu")
     Object containerMenu(Object target);
 
-    @FieldSetter(name = "containerMenu", activeIf = "min_version=1.20.1")
+    @FieldSetter(name = "containerMenu")
     void containerMenu(Object target, Object menu);
 
-    @FieldGetter(name = "inventoryMenu", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "inventoryMenu")
     Object inventoryMenu(Object target);
 
-    @FieldGetter(name = "inventory", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "inventory")
     Object inventory(Object target);
 
-    @FieldSetter(name = "inventory", activeIf = "min_version=1.20.1")
+    @FieldSetter(name = "inventory")
     void inventory(Object target, Object inventory);
 }

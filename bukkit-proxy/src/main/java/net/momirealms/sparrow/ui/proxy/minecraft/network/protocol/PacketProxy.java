@@ -10,9 +10,9 @@ public interface PacketProxy {
     PacketProxy INSTANCE = ASMProxyFactory.create(PacketProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.network.protocol.Packet");
 
-    @MethodInvoker(name = "type", activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "type")
     Object type(Object target);
 
-    @MethodInvoker(name = "isTerminal", activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "isTerminal")
     boolean isTerminal(Object target);
 }

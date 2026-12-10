@@ -11,24 +11,24 @@ import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 public interface AbstractContainerMenuProxy {
     AbstractContainerMenuProxy INSTANCE = ASMProxyFactory.create(AbstractContainerMenuProxy.class);
 
-    @FieldGetter(name = "containerId", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "containerId")
     int containerId(Object target);
 
-    @MethodInvoker(name = "getStateId", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getStateId")
     int getStateId(Object target);
 
-    @MethodInvoker(name = "incrementStateId", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "incrementStateId")
     int incrementStateId(Object target);
 
-    @MethodInvoker(name = "sendAllDataToRemote", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "sendAllDataToRemote")
     void sendAllDataToRemote(Object target);
 
-    @MethodInvoker(name = "resumeRemoteUpdates", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "resumeRemoteUpdates")
     void resumeRemoteUpdates(Object target);
 
-    @MethodInvoker(name = "getCarried", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getCarried")
     Object getCarried(Object target);
 
-    @MethodInvoker(name = "setCarried", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "setCarried")
     void setCarried(Object target, @Type(clazz = ItemStackProxy.class) Object item);
 }

@@ -16,27 +16,27 @@ public interface ItemsProxy {
     Object AIR = INSTANCE.AIR();
     Object BUNDLE = INSTANCE.BUNDLE();
 
-    @FieldGetter(name = "BARRIER", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "BARRIER", isStatic = true)
     Object BARRIER();
 
-    @FieldGetter(name = "FILLED_MAP", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "FILLED_MAP", isStatic = true)
     Object FILLED_MAP();
 
-    @FieldGetter(name = "STONE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "STONE", isStatic = true)
     Object STONE();
 
-    @FieldGetter(name = "PAPER", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "PAPER", isStatic = true)
     Object PAPER();
 
-    @FieldGetter(name = "MAP", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "MAP", isStatic = true)
     Object MAP();
 
-    @FieldGetter(name = "GLASS_PANE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "GLASS_PANE", isStatic = true)
     Object GLASS_PANE();
 
-    @FieldGetter(name = "AIR", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "AIR", isStatic = true)
     Object AIR();
 
-    @FieldGetter(name = "BUNDLE", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "BUNDLE", isStatic = true)
     Object BUNDLE();
 }

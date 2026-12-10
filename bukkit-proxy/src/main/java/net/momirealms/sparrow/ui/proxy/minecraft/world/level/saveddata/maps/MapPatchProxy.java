@@ -8,6 +8,6 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 public interface MapPatchProxy {
     MapPatchProxy INSTANCE = ASMProxyFactory.create(MapPatchProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.1")
+    @ConstructorInvoker
     Object newInstance(int startX, int startY, int width, int height, byte[] colors);
 }

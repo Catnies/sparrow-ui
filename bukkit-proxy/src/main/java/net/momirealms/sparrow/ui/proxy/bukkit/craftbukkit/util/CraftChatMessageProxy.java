@@ -8,6 +8,6 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 public interface CraftChatMessageProxy {
     CraftChatMessageProxy INSTANCE = ASMProxyFactory.create(CraftChatMessageProxy.class);
 
-    @MethodInvoker(name = "fromJSON", isStatic = true, activeIf = "min_version=1.21.4")
+    @MethodInvoker(name = "fromJSON", isStatic = true)
     Object fromJSON(String json);
 }

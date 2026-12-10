@@ -14,19 +14,19 @@ import java.util.function.Consumer;
 public interface RecipeManagerProxy {
     RecipeManagerProxy INSTANCE = ASMProxyFactory.create(RecipeManagerProxy.class);
 
-    @MethodInvoker(name = "getSynchronizedItemProperties", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "getSynchronizedItemProperties")
     Map<?, ?> getSynchronizedItemProperties(Object target);
 
-    @MethodInvoker(name = "getSynchronizedStonecutterRecipes", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "getSynchronizedStonecutterRecipes")
     Object getSynchronizedStonecutterRecipes(Object target);
 
-    @MethodInvoker(name = "getRecipeFromDisplay", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "getRecipeFromDisplay")
     Object getRecipeFromDisplay(
             Object target,
             @Type(clazz = RecipeDisplayIdProxy.class) Object displayId
     );
 
-    @MethodInvoker(name = "listDisplaysForRecipe", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "listDisplaysForRecipe")
     void listDisplaysForRecipe(
             Object target,
             @Type(clazz = ResourceKeyProxy.class) Object recipe,

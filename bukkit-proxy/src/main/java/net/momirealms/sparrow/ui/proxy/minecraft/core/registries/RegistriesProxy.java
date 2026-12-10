@@ -11,12 +11,12 @@ public interface RegistriesProxy {
     Object ENCHANTMENT = INSTANCE.ENCHANTMENT();
     Object MAP_DECORATION_TYPE = INSTANCE.getMapDecorationType();
 
-    @FieldGetter(name = "RECIPE", isStatic = true, activeIf = "min_version=1.21")
+    @FieldGetter(name = "RECIPE", isStatic = true)
     Object RECIPE();
 
-    @FieldGetter(name = "ENCHANTMENT", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "ENCHANTMENT", isStatic = true)
     Object ENCHANTMENT();
 
-    @FieldGetter(name = "MAP_DECORATION_TYPE", isStatic = true, activeIf = "min_version=1.20.5")
+    @FieldGetter(name = "MAP_DECORATION_TYPE", isStatic = true)
     Object getMapDecorationType();
 }

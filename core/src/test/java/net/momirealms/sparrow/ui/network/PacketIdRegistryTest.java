@@ -19,7 +19,7 @@ class PacketIdRegistryTest {
 
     @BeforeAll
     static void setUp() {
-        BukkitProxy.init("1.21.8", List.of("paper"));
+        BukkitProxy.init("1.21.11", List.of("paper"));
         registry = new PacketIdRegistry();
     }
 

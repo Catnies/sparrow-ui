@@ -30,8 +30,8 @@ fun javaLauncherFor(minecraftVersion: String): Provider<JavaLauncher> =
         if (minecraftVersion.startsWith("26.")) java25 else java21
 
 // 版本表
-val paperVersions = listOf("1.21.4", "1.21.5", "1.21.6", "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3")
-val foliaVersions = listOf("1.21.4", "1.21.5", "1.21.6", "1.21.8", "1.21.11", "26.1.2", "26.2")
+val paperVersions = listOf("1.21.11", "26.1.2", "26.2", "26.3")
+val foliaVersions = listOf("1.21.11", "26.1.2", "26.2")
 
 // 运行目录模板
 // 只补运行目录里缺的文件, 已经存在的配置和世界原样留下

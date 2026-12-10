@@ -21,46 +21,46 @@ public interface ItemStackProxy {
      * @param item NMS {@code ItemLike}
      * @return 新建的 NMS {@code ItemStack}
      */
-    @ConstructorInvoker(activeIf = "min_version=1.20.1")
+    @ConstructorInvoker
     Object newInstance(@Type(name = "net.minecraft.world.level.ItemLike") Object item);
 
-    @FieldGetter(name = "EMPTY", isStatic = true, activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "EMPTY", isStatic = true)
     Object getEMPTY();
 
-    @FieldGetter(name = "CODEC", isStatic = true, activeIf = "min_version=1.20.5")
+    @FieldGetter(name = "CODEC", isStatic = true)
     Codec<Object> getCODEC();
 
-    @MethodInvoker(name = "getBukkitStack", activeIf = "min_version=1.20.1 && max_version=26.2 && has_patch=paper")
+    @MethodInvoker(name = "getBukkitStack", activeIf = "max_version=26.2 && has_patch=paper")
     ItemStack getBukkitStack(Object target);
 
-    @MethodInvoker(name = "copy", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "copy")
     Object copy(Object target);
 
-    @MethodInvoker(name = "getComponents", activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "getComponents")
     Object getComponents(Object target);
 
-    @MethodInvoker(name = "getItem", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getItem")
     Object getItem(Object target);
 
-    @MethodInvoker(name = "getItemHolder", activeIf = "min_version=1.20.1 && max_version=1.21.11")
+    @MethodInvoker(name = "getItemHolder", activeIf = "max_version=1.21.11")
     Object getItemHolder(Object target);
 
     @MethodInvoker(name = "typeHolder", activeIf = "min_version=26.1")
     Object typeHolder(Object target);
 
-    @MethodInvoker(name = "is", activeIf = "min_version=1.20.1 && max_version=1.21.11")
+    @MethodInvoker(name = "is", activeIf = "max_version=1.21.11")
     boolean is(Object target, @Type(name = "net.minecraft.tags.TagKey") Object tag);
 
-    @MethodInvoker(name = "isEmpty", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "isEmpty")
     boolean isEmpty(Object target);
 
-    @MethodInvoker(name = "matches", isStatic = true, activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "matches", isStatic = true)
     boolean matches(@Type(name = "net.minecraft.world.item.ItemStack") Object a, @Type(name = "net.minecraft.world.item.ItemStack") Object b);
 
-    @MethodInvoker(name = "isSameItemSameComponents", isStatic = true, activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "isSameItemSameComponents", isStatic = true)
     boolean isSameItemSameComponents(@Type(name = "net.minecraft.world.item.ItemStack") Object a, @Type(name = "net.minecraft.world.item.ItemStack") Object b);
 
-    @MethodInvoker(name = "transmuteCopy", activeIf = "min_version=1.21")
+    @MethodInvoker(name = "transmuteCopy")
     Object transmuteCopy(Object target, @Type(name = "net.minecraft.world.level.ItemLike") Object item);
 
     /**
@@ -71,6 +71,6 @@ public interface ItemStackProxy {
      * @param value 对应组件值
      * @return 被替换的旧组件值, 没有旧值时为 {@code null}
      */
-    @MethodInvoker(name = "set", activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "set")
     Object set(Object target, @Type(name = "net.minecraft.core.component.DataComponentType") Object component, Object value);
 }

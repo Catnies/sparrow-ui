@@ -108,7 +108,7 @@ tasks {
 bukkit {
     name = "SparrowUIExample"
     main = "net.momirealms.sparrow.ui.example.SparrowExample"
-    apiVersion = "1.21.4"
+    apiVersion = "1.21.11"
     foliaSupported = true
 
     permissions {

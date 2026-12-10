@@ -20,15 +20,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RegistryAndMerchantCompatibilityTest {
     @Test
-    void registryProxyInitializesWithBothHistoricalPaperSignaturesAndSpigot() throws Exception {
+    void registryProxyInitializesWithPaperAndSpigotSignatures() throws Exception {
         Keyed value = () -> NamespacedKey.minecraft("target");
         ResourceKey registry = new ResourceKey();
-        for (String version : List.of("1.21.4", "1.21.6", "1.21.7", "26.2")) {
+        for (String version : List.of("1.21.11", "26.2")) {
             CraftRegistryProxy proxy = proxyFor(CraftRegistryProxy.class, version, true);
-            CraftRegistry.Lookup holder = (CraftRegistry.Lookup) (VersionHelper.parseVersionToInteger(version) >= 12107
-                    ? proxy.bukkitToMinecraftHolder(value) : proxy.bukkitToMinecraftHolder$0(value, registry));
+            CraftRegistry.Lookup holder = (CraftRegistry.Lookup) proxy.bukkitToMinecraftHolder(value);
             assertSame(value, holder.value());
-            assertSame(VersionHelper.parseVersionToInteger(version) >= 12107 ? null : registry, holder.key());
+            assertNull(holder.key());
             assertSame(CraftRegistry.ACCESS, proxy.getMinecraftRegistry());
         }
         CraftRegistryProxy spigot = proxyFor(CraftRegistryProxy.class, "26.2", false);

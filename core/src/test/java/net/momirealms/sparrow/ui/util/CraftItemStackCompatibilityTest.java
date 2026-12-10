@@ -32,7 +32,7 @@ class CraftItemStackCompatibilityTest {
     @BeforeEach
     void setUp() {
         MockBukkit.mock();
-        BukkitProxy.init("1.21.8", List.of("paper"));
+        BukkitProxy.init("1.21.11", List.of("paper"));
         CraftItemStack.copyCalls = 0;
         CraftItemStack.unwrapCalls = 0;
     }

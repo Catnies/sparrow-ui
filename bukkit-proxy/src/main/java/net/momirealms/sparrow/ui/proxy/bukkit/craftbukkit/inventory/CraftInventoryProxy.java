@@ -14,9 +14,9 @@ public interface CraftInventoryProxy {
     CraftInventoryProxy INSTANCE = ASMProxyFactory.create(CraftInventoryProxy.class);
     Class<?> CLASS = SparrowClass.find("org.bukkit.craftbukkit.inventory.CraftInventory");
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.1")
+    @ConstructorInvoker
     Inventory newInstance(@Type(clazz = ContainerProxy.class) Object container);
 
-    @MethodInvoker(name = "getInventory", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getInventory")
     Object getInventory(Object target);
 }

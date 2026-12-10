@@ -68,9 +68,6 @@ enum BukkitInventoryLayout {
             if (mount == null) {
                 return null;
             }
-            if (!VersionHelper.isOrAbove1_21_5) {
-                return new HorseContainerStorage(main, CraftInventorySaddledMountProxy.INSTANCE.getArmorInventory(inventory), mount);
-            }
             return new SplicedStorage(
                     new MountContainerStorage(CraftInventorySaddledMountProxy.INSTANCE.getSaddleInventory(inventory), mount, SADDLE_SLOT),
                     new MountContainerStorage(CraftInventorySaddledMountProxy.INSTANCE.getArmorInventory(inventory), mount, BODY_ARMOR_SLOT),

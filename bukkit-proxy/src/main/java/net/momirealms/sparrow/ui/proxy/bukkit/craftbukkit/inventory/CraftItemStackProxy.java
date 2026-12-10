@@ -15,7 +15,7 @@ public interface CraftItemStackProxy {
     Class<?> CLASS = SparrowClass.find("org.bukkit.craftbukkit.inventory.CraftItemStack");
 
     // Paper 生成原生 unwrap 调用; Spigot 使用此默认实现, 普通 Bukkit 物品才需要转换.
-    @MethodInvoker(name = "unwrap", isStatic = true, activeIf = "min_version=1.20.1 && has_patch=paper")
+    @MethodInvoker(name = "unwrap", isStatic = true, activeIf = "has_patch=paper")
     default Object unwrap(ItemStack item) {
         if (CLASS.isInstance(item)) {
             Object handle = this.handle(item);
@@ -24,12 +24,12 @@ public interface CraftItemStackProxy {
         return this.asNMSCopy(item);
     }
 
-    @FieldGetter(name = "handle", activeIf = "min_version=1.20.1 && !has_patch=paper")
+    @FieldGetter(name = "handle", activeIf = "!has_patch=paper")
     Object handle(ItemStack item);
 
-    @MethodInvoker(name = "asNMSCopy", isStatic = true, activeIf = "min_version=1.20.1 && !has_patch=paper")
+    @MethodInvoker(name = "asNMSCopy", isStatic = true, activeIf = "!has_patch=paper")
     Object asNMSCopy(ItemStack item);
 
-    @MethodInvoker(name = {"asCraftMirror", "asBukkitMirror"}, isStatic = true, activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = {"asCraftMirror", "asBukkitMirror"}, isStatic = true)
     ItemStack asCraftMirror(@Type(clazz = ItemStackProxy.class) Object item);
 }

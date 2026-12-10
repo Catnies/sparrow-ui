@@ -5,13 +5,13 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ConstructorInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 
-@ReflectionProxy(name = "net.minecraft.world.item.crafting.display.RecipeDisplayId", activeIf = "min_version=1.21.2")
+@ReflectionProxy(name = "net.minecraft.world.item.crafting.display.RecipeDisplayId")
 public interface RecipeDisplayIdProxy {
     RecipeDisplayIdProxy INSTANCE = ASMProxyFactory.create(RecipeDisplayIdProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.21.2")
+    @ConstructorInvoker
     Object newInstance(int index);
 
-    @MethodInvoker(name = "index", activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "index")
     int index(Object target);
 }

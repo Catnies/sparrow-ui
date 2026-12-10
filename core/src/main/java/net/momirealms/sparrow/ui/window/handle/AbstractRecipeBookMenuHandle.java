@@ -11,7 +11,6 @@ import net.momirealms.sparrow.ui.proxy.minecraft.world.item.crafting.RecipeManag
 import net.momirealms.sparrow.ui.proxy.minecraft.world.item.crafting.RecipeManagerServerDisplayInfoProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.world.item.crafting.display.RecipeDisplayEntryProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.world.item.crafting.display.RecipeDisplayIdProxy;
-import net.momirealms.sparrow.ui.util.VersionHelper;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.MenuType;
@@ -45,7 +44,7 @@ abstract class AbstractRecipeBookMenuHandle extends ContainerMenuHandle implemen
 
         Object holder = RecipeManagerServerDisplayInfoProxy.INSTANCE.parent(displayInfo);
         Object recipeKey = RecipeHolderProxy.INSTANCE.id(holder);
-        Object identifier = VersionHelper.isOrAbove1_21_11 ? ResourceKeyProxy.INSTANCE.identifier(recipeKey) : ResourceKeyProxy.INSTANCE.location(recipeKey);
+        Object identifier = ResourceKeyProxy.INSTANCE.identifier(recipeKey);
         return Key.key(IdentifierProxy.INSTANCE.getNamespace(identifier), IdentifierProxy.INSTANCE.getPath(identifier));
     }
 

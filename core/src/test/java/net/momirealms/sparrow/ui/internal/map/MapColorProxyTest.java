@@ -10,7 +10,7 @@ class MapColorProxyTest {
 
     @Test
     void invokesStaticPackedColorMethod() {
-        BukkitProxy.init("1.21.8", List.of("paper"));
+        BukkitProxy.init("1.21.11", List.of("paper"));
 
         assertEquals(0xFF0000FF, MapColorProxy.INSTANCE.getColorFromPackedId(255));
     }

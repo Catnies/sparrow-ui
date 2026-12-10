@@ -11,9 +11,9 @@ public interface SimpleContainerProxy extends ContainerProxy {
     Class<?> CLASS = SparrowClass.find("net.minecraft.world.SimpleContainer");
     SimpleContainerProxy INSTANCE = ASMProxyFactory.create(SimpleContainerProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.1")
+    @ConstructorInvoker
     Object newInstance(int size);
 
-    @MethodInvoker(name = "getOwner", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getOwner")
     Object getOwner(Object target);
 }

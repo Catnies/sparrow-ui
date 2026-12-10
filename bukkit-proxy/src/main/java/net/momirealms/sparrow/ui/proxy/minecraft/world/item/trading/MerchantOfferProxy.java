@@ -11,7 +11,7 @@ import java.util.Optional;
 public interface MerchantOfferProxy {
     MerchantOfferProxy INSTANCE = ASMProxyFactory.create(MerchantOfferProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.5 && has_patch=paper")
+    @ConstructorInvoker(activeIf = "has_patch=paper")
     Object newInstance(
             @Type(name = "net.minecraft.world.item.trading.ItemCost") Object baseCostA,
             Optional<?> costB,

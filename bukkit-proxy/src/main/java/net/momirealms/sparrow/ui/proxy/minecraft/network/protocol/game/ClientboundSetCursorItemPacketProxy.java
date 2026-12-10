@@ -7,10 +7,10 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ConstructorInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 
-@ReflectionProxy(name = "net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket", activeIf = "min_version=1.21.2")
+@ReflectionProxy(name = "net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket")
 public interface ClientboundSetCursorItemPacketProxy extends PacketProxy {
     ClientboundSetCursorItemPacketProxy INSTANCE = ASMProxyFactory.create(ClientboundSetCursorItemPacketProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.21.2")
+    @ConstructorInvoker
     Object newInstance(@Type(clazz = ItemStackProxy.class) Object item);
 }

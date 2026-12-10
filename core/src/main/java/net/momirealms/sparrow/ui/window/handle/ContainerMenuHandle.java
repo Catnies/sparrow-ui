@@ -6,7 +6,6 @@ import net.momirealms.sparrow.ui.window.filter.ClientboundStateProjection;
 import net.momirealms.sparrow.ui.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import net.momirealms.sparrow.ui.proxy.bukkit.craftbukkit.event.CraftEventFactoryProxy;
 import net.momirealms.sparrow.ui.proxy.bukkit.craftbukkit.inventory.CraftItemStackProxy;
-import net.momirealms.sparrow.ui.proxy.minecraft.core.NonNullListProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.common.ClientboundPingPacketProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.game.ClientboundContainerSetContentPacketProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.game.ClientboundContainerSetSlotPacketProxy;
@@ -56,9 +55,9 @@ class ContainerMenuHandle implements MenuHandle, MenuSubclassFactory.State {
     private final Object proxy; // 禁用原版自动同步的 NMS AbstractContainerMenu 代理
 
     // 客户端已知状态
-    private final Object[] remoteSlots; // NMS ItemStack[] 或 RemoteSlot[]
-    private Object remoteCursor;        // NMS ItemStack 或 RemoteSlot
-    private Object remoteOffHand;       // NMS ItemStack 或 RemoteSlot
+    private final Object[] remoteSlots; // NMS RemoteSlot[]
+    private Object remoteCursor;        // NMS RemoteSlot
+    private Object remoteOffHand;       // NMS RemoteSlot
 
     // 增量同步工作区
     private final BitSet predictedSlots = new BitSet();
@@ -111,7 +110,7 @@ class ContainerMenuHandle implements MenuHandle, MenuSubclassFactory.State {
         this.view = new ProtocolInventoryView(player, upperSize, lowerStart, inventoryType, bukkitMenuType);
         this.proxy = MenuSubclassFactory.create(this.menuType, this.containerId, this);
         // 每个协议槽位, 光标和副手各自维护一份客户端已知状态.
-        this.remoteSlots = new Object[this.view.countSlots()]; // NMS ItemStack[] 或 RemoteSlot[]
+        this.remoteSlots = new Object[this.view.countSlots()]; // NMS RemoteSlot[]
         for (int slot = 0; slot < this.remoteSlots.length; slot++) {
             this.remoteSlots[slot] = this.createRemoteSlot();
         }
@@ -508,25 +507,14 @@ class ContainerMenuHandle implements MenuHandle, MenuSubclassFactory.State {
 
     // 为完整内容包复制槽位和视觉光标, 并推进菜单 state id.
     private FullContents prepareFullContents(ItemStack[] slots, CursorSnapshot cursor) {
-        // 旧包构造器复制物品, 新版在构造前准备发送副本.
-        List<Object> items = VersionHelper.isOrAbove1_21_5
-                ? new ArrayList<>(slots.length)
-                : NonNullListProxy.INSTANCE.createWithCapacity(slots.length);
+        // 包直接持有传入的物品和光标, 先准备好发送副本.
+        List<Object> items = new ArrayList<>(slots.length);
         for (int index = 0; index < slots.length; index++) {
-            Object item = this.toClientItem(index, slots[index]);
-            items.add(VersionHelper.isOrAbove1_21_5 ? ItemStackProxy.INSTANCE.copy(item) : item);
+            items.add(ItemStackProxy.INSTANCE.copy(this.toClientItem(index, slots[index])));
         }
-        Object visualCursor = ItemUtils.getItemStackHandle(cursor.visual()); // 借用的 NMS ItemStack
+        Object visualCursor = ItemStackProxy.INSTANCE.copy(ItemUtils.getItemStackHandle(cursor.visual()));
         int stateId = AbstractContainerMenuProxy.INSTANCE.incrementStateId(this.proxy);
-        Object packet;
-        if (VersionHelper.isOrAbove1_21_5) {
-            visualCursor = ItemStackProxy.INSTANCE.copy(visualCursor);
-            packet = ClientboundContainerSetContentPacketProxy.INSTANCE.newInstance(this.containerId, stateId, items, visualCursor);
-        } else {
-            packet = ClientboundContainerSetContentPacketProxy.INSTANCE.newInstance$0(this.containerId, stateId, items, visualCursor);
-            items = ClientboundContainerSetContentPacketProxy.INSTANCE.getItems(packet);
-            visualCursor = ClientboundContainerSetContentPacketProxy.INSTANCE.getCarriedItem(packet);
-        }
+        Object packet = ClientboundContainerSetContentPacketProxy.INSTANCE.newInstance(this.containerId, stateId, items, visualCursor);
         return new FullContents(
                 items,
                 visualCursor,
@@ -684,9 +672,8 @@ class ContainerMenuHandle implements MenuHandle, MenuSubclassFactory.State {
         }
     }
 
-    // 远端状态从空物品开始, 新版由 NMS 同步器创建 RemoteSlot.
+    // 由 NMS 同步器创建 RemoteSlot, 远端状态从空物品开始.
     private Object createRemoteSlot() {
-        if (!VersionHelper.isOrAbove1_21_5) return ItemStackProxy.EMPTY;
         Object synchronizer = ServerPlayerProxy.INSTANCE.containerSynchronizer(this.serverPlayer); // NMS ContainerSynchronizer
         Object slot = ContainerSynchronizerProxy.INSTANCE.createSlot(synchronizer); // NMS RemoteSlot
         RemoteSlotProxy.INSTANCE.force(slot, ItemStackProxy.EMPTY);

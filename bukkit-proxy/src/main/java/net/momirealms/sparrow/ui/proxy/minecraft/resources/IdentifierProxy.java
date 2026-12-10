@@ -4,10 +4,7 @@ import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
 import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 
-@ReflectionProxy(name = {
-        "net.minecraft.resources.Identifier",
-        "net.minecraft.resources.ResourceLocation"
-})
+@ReflectionProxy(name = "net.minecraft.resources.Identifier")
 public interface IdentifierProxy {
     IdentifierProxy INSTANCE = ASMProxyFactory.create(IdentifierProxy.class);
 
@@ -17,15 +14,15 @@ public interface IdentifierProxy {
      * @param path 资源路径
      * @return NMS 资源标识符
      */
-    @MethodInvoker(name = "withDefaultNamespace", isStatic = true, activeIf = "min_version=1.21")
+    @MethodInvoker(name = "withDefaultNamespace", isStatic = true)
     Object withDefaultNamespace(String path);
 
-    @MethodInvoker(name = "fromNamespaceAndPath", isStatic = true, activeIf = "min_version=1.21")
+    @MethodInvoker(name = "fromNamespaceAndPath", isStatic = true)
     Object fromNamespaceAndPath(String namespace, String path);
 
-    @MethodInvoker(name = "getNamespace", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getNamespace")
     String getNamespace(Object target);
 
-    @MethodInvoker(name = "getPath", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getPath")
     String getPath(Object target);
 }

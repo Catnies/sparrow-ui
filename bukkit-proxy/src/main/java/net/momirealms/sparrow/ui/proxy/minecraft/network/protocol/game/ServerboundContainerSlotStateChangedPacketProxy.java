@@ -6,17 +6,17 @@ import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
 import net.momirealms.sparrow.reflection.proxy.annotation.MethodInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 
-@ReflectionProxy(name = "net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket", activeIf = "min_version=1.20.2")
+@ReflectionProxy(name = "net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket")
 public interface ServerboundContainerSlotStateChangedPacketProxy extends PacketProxy {
     ServerboundContainerSlotStateChangedPacketProxy INSTANCE = ASMProxyFactory.create(ServerboundContainerSlotStateChangedPacketProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket");
 
-    @MethodInvoker(name = "slotId", activeIf = "min_version=1.20.2")
+    @MethodInvoker(name = "slotId")
     int slotId(Object target);
 
-    @MethodInvoker(name = "containerId", activeIf = "min_version=1.20.2")
+    @MethodInvoker(name = "containerId")
     int containerId(Object target);
 
-    @MethodInvoker(name = "newState", activeIf = "min_version=1.20.2")
+    @MethodInvoker(name = "newState")
     boolean newState(Object target);
 }

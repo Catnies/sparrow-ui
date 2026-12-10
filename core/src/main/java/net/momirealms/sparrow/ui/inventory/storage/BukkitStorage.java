@@ -7,7 +7,6 @@ import net.momirealms.sparrow.ui.proxy.bukkit.craftbukkit.inventory.CraftInvento
 import net.momirealms.sparrow.ui.proxy.minecraft.world.entity.EquipmentSlotProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.world.entity.MobProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.world.entity.animal.horse.AbstractHorseProxy;
-import net.momirealms.sparrow.ui.util.VersionHelper;
 import org.bukkit.entity.AbstractHorse;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -62,10 +61,6 @@ public final class BukkitStorage implements ExternalStorage {
         Object handle = CraftEntityProxy.INSTANCE.entity(mount);
         Object main = AbstractHorseProxy.INSTANCE.inventory(handle);
         UUID id = mount.getUniqueId();
-        // 1.21.4 的鞍住在主仓首格, 身体装备另有一个容器
-        if (!VersionHelper.isOrAbove1_21_5) {
-            return new HorseContainerStorage(main, AbstractHorseProxy.INSTANCE.getBodyArmorAccess(handle), id);
-        }
         Object saddle = MobProxy.INSTANCE.createEquipmentSlotContainer(handle, EquipmentSlotProxy.INSTANCE.saddle());
         Object body = MobProxy.INSTANCE.createEquipmentSlotContainer(handle, EquipmentSlotProxy.INSTANCE.body());
         return new SplicedStorage(

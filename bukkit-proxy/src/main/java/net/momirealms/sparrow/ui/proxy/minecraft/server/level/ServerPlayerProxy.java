@@ -16,16 +16,16 @@ public interface ServerPlayerProxy extends PlayerProxy {
     ServerPlayerProxy INSTANCE = ASMProxyFactory.create(ServerPlayerProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.server.level.ServerPlayer");
 
-    @FieldGetter(name = "chunkLoader", activeIf = "min_version=1.20.1 && has_patch=paper")
+    @FieldGetter(name = "chunkLoader", activeIf = "has_patch=paper")
     Object getChunkLoader(Object target);
 
-    @FieldGetter(name = "connection", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "connection")
     Object connection(Object target);
 
-    @MethodInvoker(name = "hasDisconnected", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "hasDisconnected")
     boolean hasDisconnected(Object target);
 
-    @MethodInvoker(name = "drop", activeIf = "min_version=1.21.4 && max_version=26.2 && has_patch=paper")
+    @MethodInvoker(name = "drop", activeIf = "max_version=26.2 && has_patch=paper")
     Object drop(Object target, @Type(clazz = ItemStackProxy.class) Object item, boolean randomly, boolean thrownFromHand, boolean callEvent, Consumer<?> entityOperation);
 
     @MethodInvoker(name = "drop", activeIf = "min_version=26.2 && max_version=26.2 && !has_patch=paper")
@@ -37,18 +37,18 @@ public interface ServerPlayerProxy extends PlayerProxy {
     @MethodInvoker(name = "drop", activeIf = "min_version=26.3 && !has_patch=paper")
     Object drop$2(Object target, @Type(clazz = ItemStackProxy.class) Object item, boolean thrownFromHand, @Type(name = "net.minecraft.util.Prediction") Object prediction, boolean callEvent);
 
-    @FieldGetter(name = "containerSynchronizer", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "containerSynchronizer")
     Object containerSynchronizer(Object target);
 
-    @MethodInvoker(name = "nextContainerCounter", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "nextContainerCounter")
     int nextContainerCounter(Object target);
 
-    @MethodInvoker(name = "closeContainer", activeIf = "min_version=1.20.1 && has_patch=paper")
+    @MethodInvoker(name = "closeContainer", activeIf = "has_patch=paper")
     void closeContainer(Object target, @Type(name = "org.bukkit.event.inventory.InventoryCloseEvent$Reason") Object reason);
 
-    @MethodInvoker(name = "closeContainer", activeIf = "min_version=1.20.1 && !has_patch=paper")
+    @MethodInvoker(name = "closeContainer", activeIf = "!has_patch=paper")
     void closeContainer$0(Object target);
 
-    @MethodInvoker(name = "doCloseContainer", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "doCloseContainer")
     void doCloseContainer(Object target);
 }

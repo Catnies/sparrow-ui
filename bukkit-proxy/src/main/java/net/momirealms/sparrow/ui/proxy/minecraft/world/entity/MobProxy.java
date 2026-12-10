@@ -9,6 +9,6 @@ import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 public interface MobProxy {
     MobProxy INSTANCE = ASMProxyFactory.create(MobProxy.class);
 
-    @MethodInvoker(name = "createEquipmentSlotContainer", activeIf = "min_version=1.21.5")
+    @MethodInvoker(name = "createEquipmentSlotContainer")
     Object createEquipmentSlotContainer(Object target, @Type(name = "net.minecraft.world.entity.EquipmentSlot") Object slot);
 }

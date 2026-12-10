@@ -4,8 +4,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.game.ServerboundContainerClickPacketProxy;
-import net.momirealms.sparrow.ui.proxy.minecraft.world.item.ItemStackProxy;
-import net.momirealms.sparrow.ui.util.VersionHelper;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,7 +11,7 @@ import java.util.BitSet;
 
 /**
  * 客户端点击包声称的容器状态.
- * <p>旧版复制完整物品, 新版保存物品哈希, 两者均用于下一轮远端状态比较.
+ * <p>保存客户端声称的物品哈希, 供下一轮远端状态比较.
  */
 @ApiStatus.Internal
 public final class ClientMenuPrediction implements MenuPrediction {
@@ -21,8 +19,8 @@ public final class ClientMenuPrediction implements MenuPrediction {
     private static final Object[] EMPTY_ITEMS = new Object[0];
 
     private final int[] changedSlots;
-    private final Object[] changedItems; // NMS ItemStack[] 或 HashedStack[], 与 changedSlots 同下标对应
-    private final Object cursor;          // NMS ItemStack 或 HashedStack 光标预测
+    private final Object[] changedItems; // NMS HashedStack[], 与 changedSlots 同下标对应
+    private final Object cursor;          // NMS HashedStack 光标预测
 
     private ClientMenuPrediction(int @NotNull [] changedSlots, Object @NotNull [] changedItems, @NotNull Object cursor) {
         this.changedSlots = changedSlots;
@@ -40,8 +38,7 @@ public final class ClientMenuPrediction implements MenuPrediction {
     public static ClientMenuPrediction from(@NotNull Object packet) {
         ServerboundContainerClickPacketProxy proxy = ServerboundContainerClickPacketProxy.INSTANCE;
         Int2ObjectMap<Object> changedSlots = proxy.changedSlots(packet);
-        Object carried = proxy.carriedItem(packet);
-        Object cursor = VersionHelper.isOrAbove1_21_5 ? carried : ItemStackProxy.INSTANCE.copy(carried);
+        Object cursor = proxy.carriedItem(packet);
         int size = changedSlots.size();
         if (size == 0) {
             return new ClientMenuPrediction(EMPTY_SLOTS, EMPTY_ITEMS, cursor);
@@ -53,7 +50,7 @@ public final class ClientMenuPrediction implements MenuPrediction {
         while (iterator.hasNext()) {
             Int2ObjectMap.Entry<Object> entry = iterator.next();
             slots[index] = entry.getIntKey();
-            items[index] = VersionHelper.isOrAbove1_21_5 ? entry.getValue() : ItemStackProxy.INSTANCE.copy(entry.getValue());
+            items[index] = entry.getValue();
             index++;
         }
         return new ClientMenuPrediction(slots, items, cursor);

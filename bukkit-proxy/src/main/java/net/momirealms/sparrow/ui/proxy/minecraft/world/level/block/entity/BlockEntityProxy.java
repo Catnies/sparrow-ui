@@ -10,12 +10,12 @@ public interface BlockEntityProxy {
     BlockEntityProxy INSTANCE = ASMProxyFactory.create(BlockEntityProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.world.level.block.entity.BlockEntity");
 
-    @MethodInvoker(name = "isRemoved", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "isRemoved")
     boolean isRemoved(Object target);
 
-    @MethodInvoker(name = "getLevel", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getLevel")
     Object getLevel(Object target);
 
-    @MethodInvoker(name = "getBlockPos", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getBlockPos")
     Object getBlockPos(Object target);
 }

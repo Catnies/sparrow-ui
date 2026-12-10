@@ -13,7 +13,7 @@ public interface ConnectionProxy {
     ConnectionProxy INSTANCE = ASMProxyFactory.create(ConnectionProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.network.Connection");
 
-    @FieldGetter(name = "channel", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "channel")
     Object channel(Object target);
 
     @MethodInvoker(name = "disconnect")

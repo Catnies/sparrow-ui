@@ -2,14 +2,12 @@ package net.momirealms.sparrow.ui.network.packet;
 
 import net.momirealms.sparrow.ui.proxy.minecraft.network.ProtocolInfoDetailsProviderProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.ProtocolInfoDetailsProxy;
-import net.momirealms.sparrow.ui.proxy.minecraft.network.ProtocolInfoUnboundProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.PacketTypeProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.configuration.ConfigurationProtocolsProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.game.GameProtocolsProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.handshake.HandshakeProtocolsProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.login.LoginProtocolsProxy;
 import net.momirealms.sparrow.ui.proxy.minecraft.network.protocol.status.StatusProtocolsProxy;
-import net.momirealms.sparrow.ui.util.VersionHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -160,10 +158,8 @@ public final class PacketIdRegistry {
         HashMap<String, Integer> packetIds = new HashMap<>();
         HashMap<String, Object> nativeTypes = new HashMap<>();
         int[] largestId = {-1};
-        // 1.21.5 起包表挂在 ProtocolInfo 的 details 上, 之前的版本直接把 unbound 模板交出去
-        Class<?> visitorClass = VersionHelper.isOrAbove1_21_5
-                ? ProtocolInfoDetailsProxy.PACKET_VISITOR_CLASS
-                : ProtocolInfoUnboundProxy.PACKET_VISITOR_CLASS;
+        // 包表挂在 ProtocolInfo 的 details 上
+        Class<?> visitorClass = ProtocolInfoDetailsProxy.PACKET_VISITOR_CLASS;
         if (visitorClass == null) {
             throw new IllegalStateException("Missing NMS packet visitor");
         }
@@ -186,12 +182,8 @@ public final class PacketIdRegistry {
                 default -> throw new UnsupportedOperationException(method.toString());
             };
         });
-        if (VersionHelper.isOrAbove1_21_5) {
-            Object details = ProtocolInfoDetailsProviderProxy.INSTANCE.details(template);
-            ProtocolInfoDetailsProxy.INSTANCE.listPackets(details, visitor);
-        } else {
-            ProtocolInfoUnboundProxy.INSTANCE.listPackets(template, visitor);
-        }
+        Object details = ProtocolInfoDetailsProviderProxy.INSTANCE.details(template);
+        ProtocolInfoDetailsProxy.INSTANCE.listPackets(details, visitor);
         return new PacketTable(Map.copyOf(packetIds), Map.copyOf(nativeTypes), largestId[0] + 1);
     }
 

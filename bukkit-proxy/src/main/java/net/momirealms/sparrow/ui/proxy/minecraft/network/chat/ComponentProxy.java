@@ -8,9 +8,9 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 public interface ComponentProxy {
     ComponentProxy INSTANCE = ASMProxyFactory.create(ComponentProxy.class);
 
-    @MethodInvoker(name = "empty", isStatic = true, activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "empty", isStatic = true)
     Object empty();
 
-    @MethodInvoker(name = "literal", isStatic = true, activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "literal", isStatic = true)
     Object literal(String text);
 }

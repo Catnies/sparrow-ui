@@ -12,7 +12,7 @@ import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 public interface ClientboundContainerSetSlotPacketProxy extends PacketProxy {
     ClientboundContainerSetSlotPacketProxy INSTANCE = ASMProxyFactory.create(ClientboundContainerSetSlotPacketProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.1")
+    @ConstructorInvoker
     Object newInstance(
             int containerId,
             int stateId,
@@ -20,6 +20,6 @@ public interface ClientboundContainerSetSlotPacketProxy extends PacketProxy {
             @Type(clazz = ItemStackProxy.class) Object item
     );
 
-    @MethodInvoker(name = "getItem", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getItem")
     Object getItem(Object target);
 }

@@ -46,11 +46,11 @@ Sparrow UI is a reactive inventory UI library for Paper and Folia. It brings men
 
 ## Compatibility
 
-Sparrow UI uses one artifact for Paper and Folia from `1.21.4` through `26.3`; no per-version dependency changes are required.
+Sparrow UI uses one artifact for Paper and Folia from `1.21.11` through `26.3`; no per-version dependency changes are required.
 
 | Minecraft version | Paper | Folia |
 |:-----------------:| :---: | :---: |
-| `1.21.4` ~ `26.3` | ✅ | ✅ |
+| `1.21.11` ~ `26.3` | ✅ | ✅ |
 
 > [!NOTE]
 > Sparrow UI is compiled for Java 21. At runtime, use the Java version required by your Paper or Folia server version.

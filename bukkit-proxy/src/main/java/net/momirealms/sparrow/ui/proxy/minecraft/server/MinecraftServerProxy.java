@@ -9,12 +9,12 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 public interface MinecraftServerProxy {
     MinecraftServerProxy INSTANCE = ASMProxyFactory.create(MinecraftServerProxy.class);
 
-    @MethodInvoker(name = "getServer", isStatic = true, activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getServer", isStatic = true)
     Object getServer();
 
-    @MethodInvoker(name = "getRecipeManager", activeIf = "min_version=1.20.1")
+    @MethodInvoker(name = "getRecipeManager")
     Object getRecipeManager(Object target);
 
-    @FieldGetter(name = "connection", activeIf = "min_version=1.20.1")
+    @FieldGetter(name = "connection")
     Object getConnection(Object target);
 }

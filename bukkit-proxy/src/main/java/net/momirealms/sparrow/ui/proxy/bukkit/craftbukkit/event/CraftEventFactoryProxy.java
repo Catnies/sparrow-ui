@@ -10,12 +10,12 @@ import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 public interface CraftEventFactoryProxy {
     CraftEventFactoryProxy INSTANCE = ASMProxyFactory.create(CraftEventFactoryProxy.class);
 
-    @MethodInvoker(name = "handleInventoryCloseEvent", isStatic = true, activeIf = "min_version=1.20.1 && has_patch=paper")
+    @MethodInvoker(name = "handleInventoryCloseEvent", isStatic = true, activeIf = "has_patch=paper")
     void handleInventoryCloseEvent(
             @Type(clazz = PlayerProxy.class) Object player,
             @Type(name = "org.bukkit.event.inventory.InventoryCloseEvent$Reason") Object reason
     );
 
-    @MethodInvoker(name = "handleInventoryCloseEvent", isStatic = true, activeIf = "min_version=1.20.1 && !has_patch=paper")
+    @MethodInvoker(name = "handleInventoryCloseEvent", isStatic = true, activeIf = "!has_patch=paper")
     void handleInventoryCloseEvent$0(@Type(clazz = PlayerProxy.class) Object player);
 }

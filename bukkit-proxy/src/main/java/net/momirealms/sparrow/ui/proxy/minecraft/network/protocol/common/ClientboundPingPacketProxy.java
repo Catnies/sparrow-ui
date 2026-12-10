@@ -5,10 +5,10 @@ import net.momirealms.sparrow.reflection.proxy.ASMProxyFactory;
 import net.momirealms.sparrow.reflection.proxy.annotation.ConstructorInvoker;
 import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 
-@ReflectionProxy(name = "net.minecraft.network.protocol.common.ClientboundPingPacket", activeIf = "min_version=1.20.2")
+@ReflectionProxy(name = "net.minecraft.network.protocol.common.ClientboundPingPacket")
 public interface ClientboundPingPacketProxy extends PacketProxy {
     ClientboundPingPacketProxy INSTANCE = ASMProxyFactory.create(ClientboundPingPacketProxy.class);
 
-    @ConstructorInvoker(activeIf = "min_version=1.20.2")
+    @ConstructorInvoker
     Object newInstance(int id);
 }

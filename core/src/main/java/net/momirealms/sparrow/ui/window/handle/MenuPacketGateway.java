@@ -296,13 +296,11 @@ final class MenuPacketGateway implements Listener, AutoCloseable {
         }
 
         private static int slotNum(Object packet) {
-            ServerboundContainerClickPacketProxy proxy = ServerboundContainerClickPacketProxy.INSTANCE;
-            return VersionHelper.isOrAbove1_21_5 ? proxy.slotNum(packet) : proxy.getSlotNum(packet);
+            return ServerboundContainerClickPacketProxy.INSTANCE.slotNum(packet);
         }
 
         private static int buttonNum(Object packet) {
-            ServerboundContainerClickPacketProxy proxy = ServerboundContainerClickPacketProxy.INSTANCE;
-            return VersionHelper.isOrAbove1_21_5 ? proxy.buttonNum(packet) : proxy.getButtonNum(packet);
+            return ServerboundContainerClickPacketProxy.INSTANCE.buttonNum(packet);
         }
 
         private static MenuInput.Common.Click singleClick(Object packet, ClickType clickType) {

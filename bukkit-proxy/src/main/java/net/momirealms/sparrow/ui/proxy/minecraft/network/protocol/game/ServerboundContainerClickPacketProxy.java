@@ -12,33 +12,27 @@ public interface ServerboundContainerClickPacketProxy extends PacketProxy {
     ServerboundContainerClickPacketProxy INSTANCE = ASMProxyFactory.create(ServerboundContainerClickPacketProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.network.protocol.game.ServerboundContainerClickPacket");
 
-    @MethodInvoker(name = {"containerId", "getContainerId"}, activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "containerId")
     int containerId(Object target);
 
-    @MethodInvoker(name = {"stateId", "getStateId"}, activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "stateId")
     int stateId(Object target);
 
-    @MethodInvoker(name = "slotNum", activeIf = "min_version=1.21.5")
+    @MethodInvoker(name = "slotNum")
     short slotNum(Object target);
 
-    @MethodInvoker(name = "buttonNum", activeIf = "min_version=1.21.5")
+    @MethodInvoker(name = "buttonNum")
     byte buttonNum(Object target);
-
-    @MethodInvoker(name = "getSlotNum", activeIf = "min_version=1.21.2 && max_version=1.21.4")
-    int getSlotNum(Object target);
-
-    @MethodInvoker(name = "getButtonNum", activeIf = "min_version=1.21.2 && max_version=1.21.4")
-    int getButtonNum(Object target);
 
     @MethodInvoker(name = "containerInput", activeIf = "min_version=26.1")
     Enum<?> containerInput(Object target);
 
-    @MethodInvoker(name = {"clickType", "getClickType"}, activeIf = "min_version=1.21.2 && max_version=1.21.11")
+    @MethodInvoker(name = "clickType", activeIf = "max_version=1.21.11")
     Enum<?> clickType(Object target);
 
-    @MethodInvoker(name = {"changedSlots", "getChangedSlots"}, activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "changedSlots")
     Int2ObjectMap<Object> changedSlots(Object target);
 
-    @MethodInvoker(name = {"carriedItem", "getCarriedItem"}, activeIf = "min_version=1.21.2")
+    @MethodInvoker(name = "carriedItem")
     Object carriedItem(Object target);
 }

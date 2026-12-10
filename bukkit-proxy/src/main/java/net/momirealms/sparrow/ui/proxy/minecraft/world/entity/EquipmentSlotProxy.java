@@ -8,9 +8,9 @@ import net.momirealms.sparrow.reflection.proxy.annotation.ReflectionProxy;
 public interface EquipmentSlotProxy {
     EquipmentSlotProxy INSTANCE = ASMProxyFactory.create(EquipmentSlotProxy.class);
 
-    @FieldGetter(name = "SADDLE", isStatic = true, activeIf = "min_version=1.21.5")
+    @FieldGetter(name = "SADDLE", isStatic = true)
     Object saddle();
 
-    @FieldGetter(name = "BODY", isStatic = true, activeIf = "min_version=1.20.5")
+    @FieldGetter(name = "BODY", isStatic = true)
     Object body();
 }

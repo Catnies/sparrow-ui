@@ -11,9 +11,9 @@ public interface ServerboundContainerButtonClickPacketProxy extends PacketProxy 
     ServerboundContainerButtonClickPacketProxy INSTANCE = ASMProxyFactory.create(ServerboundContainerButtonClickPacketProxy.class);
     Class<?> CLASS = SparrowClass.find("net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket");
 
-    @MethodInvoker(name = "containerId", activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "containerId")
     int containerId(Object target);
 
-    @MethodInvoker(name = "buttonId", activeIf = "min_version=1.20.5")
+    @MethodInvoker(name = "buttonId")
     int buttonId(Object target);
 }
