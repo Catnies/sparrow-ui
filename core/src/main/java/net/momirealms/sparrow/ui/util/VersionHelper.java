@@ -42,6 +42,7 @@ public final class VersionHelper {
     public static final boolean isOrAbove26_1_2;
     public static final boolean isOrAbove26_2;
     public static final boolean isOrAbove26_3;
+    public static final boolean isOrAbove26_4;
 
     // 无混淆发行版可能缺少某些 Main 类, 候选名称覆盖这些差异.
     private static final Class<?> UNOBFUSCATED_CLAZZ = ReflectionUtils.getClazz(
@@ -71,7 +72,7 @@ public final class VersionHelper {
                     .split("_", 2)[0]; // 1.21.11_unobfuscated -> 1.21.11
 
             MINECRAFT_VERSION = switch (versionString) {
-                case "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "99.99.99" -> versionString;
+                case "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4", "99.99.99" -> versionString;
                 default -> throw new IllegalArgumentException("Unsupported version: " + versionString);
             };
 
@@ -95,6 +96,7 @@ public final class VersionHelper {
             isOrAbove26_1_2 = version >= 260102;
             isOrAbove26_2 = version >= 260200;
             isOrAbove26_3 = version >= 260300;
+            isOrAbove26_4 = version >= 260400;
 
             majorVersion = major;
             minorVersion = minor;

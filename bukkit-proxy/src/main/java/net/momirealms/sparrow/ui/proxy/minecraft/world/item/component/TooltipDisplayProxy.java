@@ -9,15 +9,15 @@ import net.momirealms.sparrow.reflection.proxy.annotation.Type;
 public interface TooltipDisplayProxy {
     TooltipDisplayProxy INSTANCE = ASMProxyFactory.create(TooltipDisplayProxy.class);
 
-    /**
-     * 创建 Tooltip 显示策略.
-     *
-     * @param hideTooltip 是否隐藏完整 Tooltip
-     * @param hiddenComponents NMS {@code DataComponentType<?>} 的有序集合
-     * @return NMS {@code TooltipDisplay}
-     */
-    @ConstructorInvoker
+    @ConstructorInvoker(activeIf = "max_version=26.3")
     Object newInstance(
+            boolean hideTooltip,
+            @Type(name = "java.util.SequencedSet") Object hiddenComponents
+    );
+
+    @ConstructorInvoker(activeIf = "min_version=26.4")
+    Object newInstance$0(
+            boolean splitLines,
             boolean hideTooltip,
             @Type(name = "java.util.SequencedSet") Object hiddenComponents
     );

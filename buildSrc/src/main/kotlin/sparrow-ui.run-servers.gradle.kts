@@ -30,7 +30,7 @@ fun javaLauncherFor(minecraftVersion: String): Provider<JavaLauncher> =
         if (minecraftVersion.startsWith("26.")) java25 else java21
 
 // 版本表
-val paperVersions = listOf("1.21.11", "26.1.2", "26.2", "26.3")
+val paperVersions = listOf("1.21.11", "26.1.2", "26.2", "26.3", "26.4")
 val foliaVersions = listOf("1.21.11", "26.1.2", "26.2")
 
 // 运行目录模板

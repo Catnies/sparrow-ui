@@ -230,7 +230,11 @@ public final class ItemUtils {
      */
     public static void hideTooltips(Object item) {
         ItemStackProxy.INSTANCE.set(item, DataComponentsProxy.CUSTOM_NAME, ComponentProxy.INSTANCE.empty());
-        ItemStackProxy.INSTANCE.set(item, DataComponentsProxy.INSTANCE.TOOLTIP_DISPLAY(), TooltipDisplayProxy.INSTANCE.newInstance(true, new LinkedHashSet<>()));
+        // 26.4 的首个参数控制提示文本换行, 沿用原版默认值 true.
+        Object tooltipDisplay = VersionHelper.isOrAbove26_4
+                ? TooltipDisplayProxy.INSTANCE.newInstance$0(true, true, new LinkedHashSet<>())
+                : TooltipDisplayProxy.INSTANCE.newInstance(true, new LinkedHashSet<>());
+        ItemStackProxy.INSTANCE.set(item, DataComponentsProxy.INSTANCE.TOOLTIP_DISPLAY(), tooltipDisplay);
         ItemStackProxy.INSTANCE.set(item, DataComponentsProxy.ITEM_MODEL, IdentifierProxy.INSTANCE.withDefaultNamespace("air"));
     }
 
