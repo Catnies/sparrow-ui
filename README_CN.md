@@ -46,11 +46,12 @@ Sparrow UI 是面向 Paper 与 Folia 的响应式库存 UI 库。它将菜单状
 
 ## 兼容性
 
-Sparrow UI 使用同一个构件支持 Paper 与 Folia `1.21.11` ~ `26.3`，无需按 Minecraft 版本分别引入依赖。
+Sparrow UI 使用同一个构件支持 Paper 与 Folia `1.21.11` ~ `26.4`，无需按 Minecraft 版本分别引入依赖。
 
 |  Minecraft 版本   | Paper | Folia |
 |:-----------------:| :---: | :---: |
 | `1.21.11` ~ `26.3` | ✅ | ✅ |
+| `26.4` | ✅ | 待验证 |
 
 > [!NOTE]
 > Sparrow UI 以 Java 21 编译。实际运行时请使用对应 Paper 或 Folia 版本要求的 Java 环境。
@@ -70,7 +71,7 @@ repositories {
 }
 
 dependencies {
-    implementation("net.momirealms:sparrow-ui:beta.38")
+    implementation("net.momirealms:sparrow-ui:beta.39")
 }
 
 tasks.shadowJar {
